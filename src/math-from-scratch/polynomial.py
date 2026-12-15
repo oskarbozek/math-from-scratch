@@ -18,6 +18,36 @@ class Polynomial(list):
             super().__init__(poly)
 
 
+    def __str__(self):
+        if len(self) == 1 or self[0]!=0:
+            compsList = [str(self[0])]
+        else:
+            compsList = []
+        
+        for i in range(1, len(self)):
+            if self[i] != 0:
+                suffix = 'x' if i == 1 else 'x^'+str(i)
+                if self[i] == 1:
+                    compsList.append(suffix)
+                elif self[i] == -1:
+                    compsList.append('-'+suffix)
+                else:
+                    compsList.append(str(self[i]) + suffix)
+
+        idx = len(compsList)-1
+        result = ''
+        while idx >= 0:
+            result += compsList[idx]
+            idx -= 1
+            if idx >= 0:
+                if '-' in compsList[idx]:
+                    result += ' - '
+                    compsList[idx] = compsList[idx][1:]
+                else:
+                    result += ' + '
+        return result
+    
+
     def __add__(self, poly):
         if type(poly) == int or type(poly) == float:
             resultPoly = list(self)
